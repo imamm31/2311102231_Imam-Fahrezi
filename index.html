@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Fetch Profile</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        #hasil-profil { 
+            margin-top: 20px; 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            display: none; /* Sembunyikan sampai data ada */
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Profil Pengguna</h2>
+    <button id="btn-tampil">Tampilkan Profil</button>
+
+    <div id="hasil-profil"></div>
+
+    <script>
+        const tombol = document.getElementById('btn-tampil');
+        const container = document.getElementById('hasil-profil');
+
+        tombol.addEventListener('click', function() {
+            // Mengambil data dari server
+            fetch('data.php')
+                .then(response => {
+                    // Cek jika koneksi berhasil
+                    if (!response.ok) {
+                        throw new Error('Gagal mengambil data');
+                    }
+                    return response.json(); // Mengubah response menjadi object JSON
+                })
+                .then(data => {
+                    // Menampilkan data ke dalam div
+                    container.style.display = 'block';
+                    container.innerHTML = `
+                        <strong>Nama:</strong> ${data.nama} | 
+                        <strong>Pekerjaan:</strong> ${data.pekerjaan} | 
+                        <strong>Lokasi:</strong> ${data.lokasi}
+                    `;
+                })
+                .catch(error => {
+                    console.error('Terjadi kesalahan:', error);
+                    container.innerHTML = 'Gagal memuat data.';
+                });
+        });
+    </script>
+
+</body>
+</html>
